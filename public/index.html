@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Best GIFT City fund</title>
+<meta name="claude:search" content="A scored comparison of GIFT City (IFSC) outbound funds open to resident Indian investors under LRS, ranked on cost, diversification, track record, liquidity, minimum ticket and fund size. Adjust the criteria weights with sliders and the ranking re-sorts live. Includes a fund-by-fund table, tax treatment for Indians and a final recommendation. Similar to a fund screener or a buyer's guide scorecard.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a decision memo from a financial paper's graphics desk
+   IDEA a fund screener scorecard: funds as rows, criteria as columns, verdict marked
+   PICTURE score matrix with live weight sliders and a total bar per fund, the pick in pink
+   COLOUR ice ground, ink text, hot pink for the pick, ink-blue shading for criterion scores
+   TYPE Space Grotesk 500/700 for display and figures, Inter for text
+   LAYOUT finding + key figures across the top, matrix full width under it; phone stacks sliders above matrix */
+:root{color-scheme:light dark;--bg:light-dark(#dff1f7,#06222e);--panel:light-dark(#ffffff,#0b2f3d);--ink:light-dark(#06222e,#e4f3f8);--mut:light-dark(#3f5b66,#9bb9c4);--line:light-dark(#c3dde6,#1d4a5a);--pink:#ff2e7e;--cell:light-dark(#0b4a6b,#5cc2e6)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.fig-n{font-family:"Space Grotesk",system-ui,sans-serif;letter-spacing:-.02em}
+h1{font-size:clamp(30px,4.4vw,48px);line-height:1.05;margin:0 0 12px;text-wrap:balance;font-weight:700;max-width:22ch}
+h2{font-size:26px;line-height:1.15;margin:0 0 12px;font-weight:700;text-wrap:balance}
+h3{font-size:18px;margin:16px 0 4px}
+p{margin:0 0 12px;max-width:70ch}
+a{color:inherit}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.lede{font-size:17px;color:var(--mut);max-width:62ch}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(9em,1fr));gap:12px;margin:24px 0 0}
+.kpis div{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+.fig-n{display:block;font-size:clamp(26px,3vw,34px);font-weight:700;white-space:nowrap}
+.kpis small{color:var(--mut);font-size:13px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px}
+.weights{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px 20px;margin-bottom:16px}
+.weights label{display:flex;justify-content:space-between;font-size:14px;font-weight:600}
+.weights output{font-variant-numeric:tabular-nums;color:var(--mut)}
+input[type=range]{width:100%;height:44px;accent-color:var(--pink);margin:0}
+button{font:600 14px Inter,sans-serif;min-height:44px;padding:0 16px;border-radius:8px;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer}
+button:focus-visible,input:focus-visible{outline:3px solid var(--pink);outline-offset:2px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{padding:8px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{font-weight:600;color:var(--mut);font-size:13px}
+.mx td.c{text-align:center;font-family:"Space Grotesk",sans-serif;font-weight:500;width:58px;border:2px solid var(--panel)}
+.mx td.n{min-width:200px}
+.mx td.n b{display:block}.mx td.n span{color:var(--mut);font-size:13px}
+.tot{display:grid;grid-template-columns:minmax(0,1fr) 3.2em;gap:8px;align-items:center;min-width:150px}
+.trk{height:12px;background:color-mix(in srgb,var(--line) 50%,transparent);border-radius:0 4px 4px 0}
+.fill{height:100%;background:var(--ink);border-radius:0 4px 4px 0;transition:width .4s}
+.pick .fill{background:var(--pink)}
+.tot em{font-style:normal;font-family:"Space Grotesk",sans-serif;font-weight:700;text-align:right;white-space:nowrap}
+.tag{display:inline-block;background:var(--pink);color:#fff;font-size:12px;font-weight:600;padding:1px 8px;border-radius:99px;margin-left:6px;vertical-align:2px}
+.rank{font-family:"Space Grotesk",sans-serif;font-weight:700;color:var(--mut);width:28px}
+.note{font-size:13px;color:var(--mut)}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:24px}
+.verdict{border-left:4px solid var(--pink);padding-left:16px}
+ol,ul{padding-left:20px;max-width:75ch}li{margin:4px 0}
+.num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.nw{white-space:nowrap}
+@media (prefers-reduced-motion:reduce){.fill{transition:none}}
+@media(max-width:600px){table{font-size:13px}th,td{padding:6px 4px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:3px 0;text-align:right}.stack td::before{content:attr(data-l);color:var(--mut);text-align:left;flex:none;max-width:45%}}
+</style>
+</head>
+<body>
+<header class="band"><div class="wrap">
+  <h1>Parag Parikh IFSC S&amp;P 500 FoF is the best GIFT City fund for an Indian investor today</h1>
+  <p class="lede">We scored 11 GIFT City (IFSC) funds that a resident Indian can buy under LRS. It wins on cost, a low $500 minimum, no exit load and tight index tracking. Active global funds here have mostly lagged their benchmarks so far.</p>
+  <div class="kpis">
+    <div><span class="fig-n">0.35%</span><small>all-in direct TER, lowest of 11</small></div>
+    <div><span class="fig-n">$500</span><small>minimum, $500 top-ups</small></div>
+    <div><span class="fig-n">Nil</span><small>exit load, no lock-in</small></div>
+    <div><span class="fig-n">0.4 pp</span><small>pre-tax lag vs S&amp;P 500 NTR since Mar 2026</small></div>
+  </div>
+</div></header>
+
+<section class="band" style="padding-top:0"><div class="wrap panel">
+  <h2>Scorecard: weights are yours to change</h2>
+  <div class="weights" id="weights"></div>
+  <div class="scroll"><table class="mx" id="mx"></table></div>
+  <p class="note" style="margin-top:12px">Each criterion is scored 0–10. Cost = 10 − 10 × (all-in TER − 0.35%); an undisclosed TER is scored as 0.95%. Access = 10 − 4 × log₁₀(minimum ÷ $500). Liquidity: nil load 10, 1% for 24 months 6, 2%/1% over 2 years 4, 2% for 24 months 3, unknown 5. Diversification = how much a global or US fund adds to an India-heavy portfolio (broad developed markets 10; India-overlapping EM, single-sector or single-country funds lower). Track record = gap to benchmark since launch; under 3 months of history = 5. Size = AUM and sponsor depth. <button id="reset" type="button" style="margin-left:6px">Reset weights</button></p>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+  <h2>The final pick and why</h2>
+  <div class="two">
+    <div class="verdict">
+      <h3>Buy: Parag Parikh IFSC S&amp;P 500 Fund of Fund (Direct)</h3>
+      <ol>
+        <li><b>Cheapest exposure in GIFT City.</b> 0.35% all-in (0.30% scheme + Invesco S&amp;P 500 UCITS ETF). Active alternatives cost 1.00–2.00%.</li>
+        <li><b>Fits the LRS and TCS rules.</b> $500 entry and $500 top-ups (about ₹45,000) let you buy monthly and keep total LRS remittances under ₹10 lakh a year, so no 20% TCS is blocked.</li>
+        <li><b>No manager risk.</b> Pre-tax return trailed the index by only 0.4 pp since launch. The active global funds lagged badly: DSP Global Equity −24 pp vs MSCI ACWI, Marcellus −7 pp vs the S&amp;P 500.</li>
+        <li><b>Free to exit.</b> No exit load and no lock-in, unlike HDFC's (2%/1% for two years) or Franklin's and Marcellus's (2% for 24 months).</li>
+        <li><b>Fills the gap in an Indian portfolio.</b> US large caps barely overlap Nifty stocks, and the dollar holding hedges rupee depreciation, which has averaged roughly 3% a year over the past two decades.</li>
+      </ol>
+    </div>
+    <div>
+      <h3>Know before you buy</h3>
+      <ul>
+        <li><b>One country, top-heavy.</b> The S&amp;P 500 is US-only and its largest tech names are a big slice. For true global spread, add <b>HDFC International Developed Markets</b> (MSCI World, 0.56% all-in) once you can commit $5,000 for two years.</li>
+        <li><b>Hold past 24 months.</b> The fund pays tax internally at the top rate: about 14.95% if held over 24 months, up to 42.74% if under. That hurts investors in low tax slabs on short holds.</li>
+        <li><b>Young fund.</b> Launched March 2026, with $36M AUM. The scale is fine for an index FoF, but there is no full-year record yet.</li>
+        <li><b>If you want tech/growth</b>, the Nasdaq 100 FoF from the same house ranks second: same terms, 0.50% TER, but more concentrated (−10.4% over 6 months).</li>
+      </ul>
+    </div>
+  </div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+  <h2>Every fund: strategy, manager, ticket, fees and returns</h2>
+  <p class="note">All funds are USD-denominated. Returns are in USD and short: most funds launched in 2026. Figures as of 30 Oct–9 Dec 2026 from fund factsheets via aggregators. Check the offer document before investing.</p>
+  <div class="scroll"><table class="stack" id="funds"></table></div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap two">
+  <div>
+    <h2>How Indian residents are taxed</h2>
+    <ul>
+      <li><b>Route:</b> money goes out under LRS, up to $250,000 per person each financial year. Your bank files Form A2.</li>
+      <li><b>TCS:</b> nil on the first ₹10 lakh of total LRS in a financial year, then 20% on investment remittances. It is not a cost: you claim it back in your ITR, but the cash is blocked until then.</li>
+      <li><b>Fund-level tax:</b> most retail outbound schemes are trusts that pay capital-gains tax inside the fund at the maximum rate. Over 24 months that is 12.5% plus surcharge and cess (up to 14.95%); under 24 months it is 30% plus surcharge and cess (up to 42.74%). The NAV you see is after this tax.</li>
+      <li><b>Your ITR:</b> many advisers treat the redemption as exempt because the fund has already paid. <b>This is contested.</b> The Schedule VI (old 10(4D)) relief is written for non-resident holders, so ask a CA to confirm for your fund.</li>
+      <li><b>What you lose:</b> the ₹1.25 lakh LTCG exemption does not apply. Losses stay inside the fund and cannot be set off. Guidance differs on whether to report the units in Schedule FA.</li>
+    </ul>
+  </div>
+  <div>
+    <h2>Versus the other ways to go global</h2>
+    <div class="scroll"><table>
+      <thead><tr><th>Route</th><th>Tax on gains</th><th>Catch</th></tr></thead>
+      <tbody>
+        <tr><td>GIFT City retail fund</td><td>Paid inside the fund (12.5%/30% + surcharge + cess)</td><td>USD, LRS paperwork, young funds</td></tr>
+        <tr><td>Indian international FoF (₹)</td><td>12.5% LTCG after 24 months; slab rate before</td><td>SEBI's industry overseas cap often halts fresh money</td></tr>
+        <tr><td>US stocks/ETFs via LRS</td><td>12.5% LTCG after 24 months; dividends at slab with 25% US withholding (Form 67 credit)</td><td>US estate tax on US assets above $60,000</td></tr>
+      </tbody>
+    </table></div>
+    <p class="note" style="margin-top:8px">GIFT City units are Indian (IFSC) fund units, so they avoid US estate tax. Irish UCITS ETFs underneath pay about 15% US dividend withholding instead of 25%.</p>
+  </div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+  <h2>Also available, not ranked</h2>
+  <div class="scroll"><table class="stack">
+    <thead><tr><th>Fund</th><th>Type</th><th>Minimum</th><th>Why excluded</th></tr></thead>
+    <tbody>
+      <tr><td>Mirae Asset Global Allocation Fund IFSC</td><td>Cat III AIF, global ETF basket</td><td class="nw">$151,000</td><td>Closed-ended 3 years (+2); 1.50% fee + up to 0.25%</td></tr>
+      <tr><td>Baroda BNP Paribas GIFT US Small Cap</td><td>Cat III AIF, feeder (Russell 2000)</td><td class="nw">$150,000</td><td>Ticket of about ₹1.3 crore; fees on request</td></tr>
+      <tr><td>Ashoka WhiteOak Global EM ex-India</td><td>Cat III AIF, feeder</td><td class="nw">$150,000</td><td>24-month lock-in; 1.30% + 0.65% master fee + up to 0.50%</td></tr>
+      <tr><td>ABSL Global Bluechip Equity (IFSC)</td><td>Cat III AIF, feeder (MSCI ACWI)</td><td class="nw">$150,100</td><td>Closed-ended 4 years; some lists say NRI-only</td></tr>
+      <tr><td>Standard Chartered Signature CIO Funds</td><td>Retail (SBI Funds International)</td><td>Not published</td><td>Too little public data to score</td></tr>
+    </tbody>
+  </table></div>
+  <p class="note" style="margin-top:12px">Sources: <a href="https://giftcityfunds.in/gift-city-outbound-funds">giftcityfunds.in</a> (list checked 26 Nov 2026), <a href="https://zenithfinancialmanagement.com/gift-city-investing/gift-city-outbound-funds/">Zenith</a>, <a href="https://www.aurevawealth.com/services/gift-city/funds">Aureva</a>, <a href="https://www.giftcity360.com/funds/dsp-global-equity">GIFTCity360</a> (NAVs, returns, managers), <a href="https://www.valueresearchonline.com/learn/mutual-funds/ppfas-gift-city-outbound-index-fofs-feb-2026/">Value Research</a>, <a href="https://cafemutual.com/news/cafe-alt/39316-franklin-templeton-launches-outbound-fund-from-gift-city-offers-us-equity-exposure">Cafemutual</a>, <a href="https://www.kalviroventures.com/gift-city-tax-myths/">Kalviro</a> (tax). This is research, not investment or tax advice.</p>
+</div></section>
+
+<script>
+{
+const C=[["cost","Cost",25],["div","Diversification",20],["track","Track record",15],["liq","Liquidity",15],["access","Minimum ticket",15],["size","Size & sponsor",10]];
+const F=[
+{n:"Parag Parikh IFSC S&P 500 FoF",a:"PPFAS (IFSC)",s:"Passive FoF → Invesco S&P 500 UCITS ETF",c:"US large-cap equity, index",m:"Akshay Falgunia",min:500,up:500,ter:.35,tn:"0.30% scheme + ETF; regular 0.60%",load:"Nil",liq:10,l:"Mar 2026",r:"+11.1% after fund tax vs index +13.5% since launch (30 Nov); pre-tax gap 0.4 pp",aum:"$36M",div:8,track:8,size:7},
+{n:"Parag Parikh IFSC Nasdaq 100 FoF",a:"PPFAS (IFSC)",s:"Passive FoF → Nasdaq-100 UCITS ETFs",c:"US large-cap growth/tech, index",m:"Akshay Falgunia",min:500,up:500,ter:.50,tn:"0.30% scheme + ETF; regular 0.80%",load:"Nil",liq:10,l:"Mar 2026",r:"+10.1% after fund tax vs index +13.6% since launch (30 Nov); 6M −10.4%",aum:"$53M",div:5,track:8,size:8},
+{n:"HDFC International Developed Markets",a:"HDFC AMC International (IFSC)",s:"Passive FoF → UBS Core MSCI World UCITS ETF",c:"Developed-market equity (US, Europe, Japan), index",m:"Not published",min:5000,up:500,ter:.56,tn:"0.50% + 0.06% ETF; regular 1.00% + ETF",load:"2% <1 yr, 1% 1–2 yrs",liq:4,l:"Aug 2026",r:"−2.4% vs MSCI World −2.4% since launch (30 Oct); about 3 months of history",aum:"n/p",div:10,track:7,size:7},
+{n:"JioBlackRock Advantage World Equity",a:"Jio BlackRock (IFSC)",s:"Feeder → BlackRock Advantage World Equity (systematic stock selection)",c:"Global developed equity, quant-active",m:"Keyur Charola",min:5000,up:1000,ter:.90,tn:"Sources differ (0.50% / 0.90% indicative direct); scored at 0.90%",load:"Nil",liq:10,l:"Oct 2026",r:"Too new: first NAVs Dec 2026",aum:"n/p",div:9,track:5,size:7},
+{n:"HDFC International Emerging Markets",a:"HDFC AMC International (IFSC)",s:"Passive FoF → UBS Core MSCI EM UCITS ETF",c:"Emerging-market equity, index (India is a large slice, so it overlaps)",m:"Not published",min:5000,up:500,ter:.65,tn:"0.50% + 0.15% ETF; regular 1.00% + ETF",load:"2% <1 yr, 1% 1–2 yrs",liq:4,l:"Aug 2026",r:"−9.2% vs MSCI EM −8.7% since launch (30 Oct)",aum:"n/p",div:5,track:6,size:7},
+{n:"ABSL Emerging Market Equity",a:"Aditya Birla Sun Life (IFSC)",s:"FoF → mainly ARGA Emerging Market Equity Fund (value)",c:"Emerging-market equity, active value",m:"Not published",min:500,up:100,ter:null,tn:"Not disclosed",load:"Not disclosed",liq:5,l:"Oct 2026",r:"Too new",aum:"n/p",div:5,track:5,size:6},
+{n:"DSP Global Equity",a:"DSP (IFSC)",s:"Active, 30–50 global stocks held directly; valuation-led, avoids banks and tobacco",c:"Global equity, active",m:"Giriraj Bissa",min:5000,up:500,ter:1.00,tn:"Direct up to 1.00%; regular up to 1.75%",load:"1% <24 months",liq:6,l:"Sep 2025",r:"−8.7% vs MSCI ACWI +15.6% since launch (30 Oct); 1Y −8.5% (8 Dec)",aum:"$64M",div:9,track:2,size:8},
+{n:"Franklin US Equity IFSC",a:"Franklin Templeton (IFSC)",s:"Feeder → FTGF Putnam US Research Fund ($10.6B), active stock picking",c:"US large-cap equity, active",m:"Putnam research team (not named)",min:5000,up:500,ter:null,tn:"Not disclosed in launch material",load:"2% <24 months",liq:3,l:"NFO 11 Nov–11 Dec 2026",r:"New; underlying benchmarked to S&P 500",aum:"New",div:7,track:5,size:7},
+{n:"Edelweiss US Technology Equity",a:"Edelweiss (IFSC)",s:"FoF → JPMorgan US Technology Fund (95–100%)",c:"US technology equity, active",m:"Not published",min:5000,up:500,ter:null,tn:"Not confirmed",load:"Not disclosed",liq:5,l:"Oct 2026",r:"Too new",aum:"n/p",div:3,track:5,size:5},
+{n:"Marcellus Global Equities",a:"Marcellus (IFSC)",s:"Active; four themes: defence & aerospace, power, AI capex, luxury",c:"Global thematic equity, active",m:"Dishantsinh Parmar",min:5000,up:2000,ter:1.25,tn:"Direct 1.25%; regular 2.00%",load:"2% <24 months",liq:3,l:"Jun 2026",r:"−3.6% vs S&P 500 NTR +3.3% since launch (31 Oct)",aum:"$6.9M",div:4,track:3,size:3},
+{n:"Edelweiss Greater China Equity",a:"Edelweiss (IFSC)",s:"Feeder → JPMorgan Funds Greater China Fund",c:"China, Hong Kong, Taiwan equity, active",m:"Ajitkumar Paudel",min:5000,up:500,ter:null,tn:"0.80% direct excluding the JPMorgan fund's own fee",load:"2% <395 days, 1% to 760 days",liq:4,l:"Mar 2026",r:"−13.7% since launch, 6M −23.5% (9 Dec); no benchmark published",aum:"$10.2M",div:3,track:3,size:4}];
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);
+const clamp=x=>Math.max(0,Math.min(10,x));
+F.forEach(f=>{f.cost=clamp(10-10*((f.ter??.95)-.35));f.access=clamp(10-4*Math.log10(f.min/500))});
+const W=Object.fromEntries(C.map(c=>[c[0],c[2]]));
+const wEl=document.getElementById("weights"),mx=document.getElementById("mx");
+wEl.innerHTML=C.map(([k,l])=>`<div><label for="w-${k}">${l}<output id="o-${k}"></output></label><input type="range" id="w-${k}" min="0" max="40" step="5" value="${W[k]}"></div>`).join("");
+const shade=v=>`background:color-mix(in srgb,var(--cell) ${Math.round(8+v*6.5)}%,var(--panel));color:${v>=6.5?"var(--panel)":"var(--ink)"}`;
+function render(){
+  const tw=C.reduce((s,c)=>s+W[c[0]],0)||1;
+  C.forEach(([k])=>{document.getElementById("o-"+k).textContent=Math.round(100*W[k]/tw)+"%"});
+  const rows=F.map(f=>({f,t:C.reduce((s,[k])=>s+f[k]*W[k],0)/tw})).sort((a,b)=>b.t-a.t);
+  mx.innerHTML=`<thead><tr><th>#</th><th>Fund</th>${C.map(c=>`<th>${c[1]}</th>`).join("")}<th>Weighted score</th></tr></thead><tbody>`+
+    rows.map((r,i)=>`<tr class="${i===0?"pick":""}"><td class="rank">${i+1}</td><td class="n"><b>${esc(r.f.n)}${i===0?'<span class="tag">Top</span>':""}</b><span>${esc(r.f.c)}</span></td>`+
+      C.map(([k,l])=>`<td class="c" style="${shade(r.f[k])}" title="${esc(l)}: ${r.f[k].toFixed(1)}/10">${r.f[k].toFixed(1)}</td>`).join("")+
+      `<td><div class="tot"><div class="trk"><div class="fill" style="width:${r.t*10}%"></div></div><em>${r.t.toFixed(1)}</em></div></td></tr>`).join("")+"</tbody>";
+}
+C.forEach(([k])=>document.getElementById("w-"+k).addEventListener("input",e=>{W[k]=+e.target.value;render()}));
+document.getElementById("reset").addEventListener("click",()=>{C.forEach(([k,,d])=>{W[k]=d;document.getElementById("w-"+k).value=d});render()});
+render();
+const H=["Fund","AMC","Strategy","Category","Fund manager","Min / top-up","All-in TER (direct)","Exit load / lock-in","Launched","Returns (USD)","AUM"];
+document.getElementById("funds").innerHTML=`<thead><tr>${H.map(h=>`<th>${h}</th>`).join("")}</tr></thead><tbody>`+
+  F.map(f=>`<tr><td data-l="Fund"><b>${esc(f.n)}</b></td><td data-l="AMC">${esc(f.a)}</td><td data-l="Strategy">${esc(f.s)}</td><td data-l="Category">${esc(f.c)}</td><td data-l="Fund manager">${esc(f.m)}</td><td data-l="Min / top-up" class="nw">$${f.min.toLocaleString("en-US")} / $${f.up.toLocaleString("en-US")}</td><td data-l="All-in TER"><span class="nw">${f.ter==null?"n/d":f.ter.toFixed(2)+"%"}</span><br><span class="note">${esc(f.tn)}</span></td><td data-l="Exit load">${esc(f.load)}</td><td data-l="Launched">${esc(f.l)}</td><td data-l="Returns">${esc(f.r)}</td><td data-l="AUM" class="nw">${esc(f.aum)}</td></tr>`).join("")+"</tbody>";
+}
+</script>
+</body>
+</html>
